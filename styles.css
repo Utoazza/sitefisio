@@ -144,6 +144,12 @@ img {
   border: 1px solid rgba(212, 175, 55, 0.35);
 }
 
+.eyebrow-gold-dark {
+  color: #755900;
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
 .eyebrow-alert {
   color: var(--alert-red);
   background: rgba(192, 57, 43, 0.10);
@@ -517,7 +523,7 @@ img {
 }
 
 .trust-item i {
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   color: var(--gold);
   background: var(--purple-tint);
   width: 52px;
@@ -532,12 +538,141 @@ img {
 .trust-item strong {
   display: block;
   color: var(--purple-dark);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 .trust-item span {
   font-size: 0.84rem;
   color: var(--text-muted);
+}
+
+/* =========================================
+   SELETOR DE PERFIL (B2C vs B2B)
+========================================= */
+.profile-switch-section {
+  background: var(--bg-page);
+}
+
+.profile-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.profile-tab {
+  background: var(--bg-light);
+  color: var(--purple-dark);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  padding: 14px 26px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.profile-tab:hover {
+  border-color: var(--purple-main);
+  background: var(--purple-tint);
+}
+
+.profile-tab.active {
+  background: var(--purple-main);
+  color: var(--white);
+  border-color: var(--purple-main);
+  box-shadow: var(--shadow-md);
+}
+
+.profile-tab.active i {
+  color: var(--gold);
+}
+
+.profile-panel {
+  background: var(--white);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+  animation: fadePanel 0.3s ease;
+}
+
+.profile-panel[hidden] {
+  display: none;
+}
+
+@keyframes fadePanel {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-panel-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.profile-panel h3 {
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  margin-bottom: 14px;
+}
+
+.profile-panel p {
+  color: var(--text-muted);
+}
+
+.profile-highlight-box {
+  background: linear-gradient(145deg, var(--purple-tint) 0%, #FFFFFF 100%);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--purple-main);
+  border-radius: var(--radius-md);
+  padding: 26px;
+}
+
+.profile-highlight-b2b {
+  border-left-color: var(--gold);
+  background: linear-gradient(145deg, #FFFDF5 0%, #F7F4FF 100%);
+}
+
+.profile-highlight-box i:first-child {
+  font-size: 2rem;
+  color: var(--purple-main);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.profile-highlight-b2b i:first-child {
+  color: var(--gold-hover);
+}
+
+.profile-highlight-box h4 {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  margin-bottom: 10px;
+}
+
+.profile-highlight-box p {
+  font-size: 0.94rem;
+  margin-bottom: 16px;
+}
+
+.inline-link {
+  color: var(--purple-main);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-link:hover {
+  text-decoration: underline;
 }
 
 /* =========================================
@@ -1139,6 +1274,7 @@ img {
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
+  flex-shrink: 0;
 }
 
 .contact-detail span {
@@ -1148,7 +1284,7 @@ img {
 }
 
 .contact-detail strong {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
 }
 
 .contact-socials {
@@ -1231,11 +1367,20 @@ img {
   display: block;
 }
 
+.form-feedback {
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--whatsapp-dark);
+  margin-top: 10px;
+  min-height: 20px;
+}
+
 .form-privacy {
   text-align: center;
   font-size: 0.82rem;
   color: var(--text-muted);
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 /* =========================================
@@ -1349,6 +1494,7 @@ img {
 ========================================= */
 @media (max-width: 1024px) {
   .hero-grid,
+  .profile-panel-grid,
   .atestmed-box,
   .about-grid,
   .contact-wrapper {
@@ -1410,6 +1556,15 @@ img {
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
+  }
+
+  .profile-panel {
+    padding: 24px 20px;
+  }
+
+  .profile-tab {
+    width: 100%;
+    justify-content: center;
   }
 
   .trust-grid,
