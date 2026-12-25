@@ -23,13 +23,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================
-  // 2. HEADER COM SOMBRA E MENU MOBILE
+  // 2. ANO AUTOMÁTICO NO RODAPÉ
+  // =========================================
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // =========================================
+  // 3. HEADER COM SOMBRA E MENU MOBILE
   // =========================================
   const header = document.getElementById('header');
   const hamburgerBtn = document.getElementById('hamburgerBtn');
   const navMenu = document.getElementById('navMenu');
 
   window.addEventListener('scroll', () => {
+    if (!header) return;
     if (window.scrollY > 20) {
       header.classList.add('scrolled');
     } else {
@@ -67,12 +76,46 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================
-  // 3. SELETOR DE DOENÇAS -> ABRE WHATSAPP
+  // 4. ABAS DE PERFIL (PACIENTE vs ADVOGADO)
+  // =========================================
+  const profileTabs = document.querySelectorAll('.profile-tab');
+  const profilePanels = document.querySelectorAll('.profile-panel');
+
+  profileTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('aria-controls');
+      const profileName = tab.getAttribute('data-profile');
+
+      profileTabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+
+      profilePanels.forEach((panel) => {
+        panel.classList.remove('active');
+        panel.hidden = true;
+      });
+
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      const targetPanel = document.getElementById(targetId);
+      if (targetPanel) {
+        targetPanel.hidden = false;
+        targetPanel.classList.add('active');
+      }
+
+      trackEvent('selecao_perfil', profileName);
+    });
+  });
+
+  // =========================================
+  // 5. SELETOR DE DOENÇAS -> ABRE WHATSAPP
   // =========================================
   document.querySelectorAll('.condition-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const condition = btn.getAttribute('data-condition');
-      const message = `Olá Dra. Cristiane! Vi no site sobre *${condition}* e gostaria de saber como funciona o laudo técnico para o meu caso.`;
+      const message = `Olá Dra. Cristiane! Vi no site da Cris Fisio Forense sobre *${condition}* e gostaria de saber como funciona o laudo técnico para o meu caso.`;
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
       trackEvent('whatsapp_condicao', condition);
@@ -81,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================
-  // 4. FAQ ACORDEÃO INTERATIVO
+  // 6. FAQ ACORDEÃO INTERATIVO
   // =========================================
   const faqQuestions = document.querySelectorAll('.faq-question');
 
@@ -90,7 +133,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const isExpanded = button.getAttribute('aria-expanded') === 'true';
       const answer = button.nextElementSibling;
 
-      // Fecha os outros itens abertos
       faqQuestions.forEach((otherBtn) => {
         if (otherBtn !== button) {
           otherBtn.setAttribute('aria-expanded', 'false');
@@ -109,9 +151,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================
-  // 5. FORMULÁRIO DE CONTATO -> WHATSAPP
+  // 7. MÁSCARA DE WHATSAPP + FORMULÁRIO
   // =========================================
+  const whatsappInput = document.getElementById('whatsapp');
+  if (whatsappInput) {
+    whatsappInput.addEventListener('input', (e) => {
+      let digits = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 6) {
+        digits = digits.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (digits.length > 2) {
+        digits = digits.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (digits.length > 0) {
+        digits = digits.replace(/^(\d*)/, '($1');
+      }
+      e.target.value = digits;
+    });
+  }
+
   const contactForm = document.getElementById('contactForm');
+  const formFeedback = document.getElementById('formFeedback');
 
   function clearError(field) {
     field.classList.remove('input-error');
@@ -171,12 +229,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(textoWhatsApp)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
+
+      if (formFeedback) {
+        formFeedback.textContent = 'Abrindo seu WhatsApp com os dados preenchidos...';
+        setTimeout(() => {
+          formFeedback.textContent = '';
+        }, 5000);
+      }
+
       contactForm.reset();
     });
   }
 
   // =========================================
-  // 6. ANIMAÇÃO SUTIL AO ROLAR (INTERSECTION OBSERVER)
+  // 8. ANIMAÇÃO SUTIL AO ROLAR (INTERSECTION OBSERVER)
   // =========================================
   const revealElements = document.querySelectorAll('.reveal');
 
